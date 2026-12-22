@@ -76,7 +76,7 @@ automation:
         An agent was given the formal-conjectures file and asked to replace the sorry of irr_equiv_blocks with a proof that passes the gate.
   spend_usd: "subscription-based (Claude Max); not tracked per project"
   notes: >-
-    Human role: Jingze Liu chose to submit, audited the statements against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code.
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of each statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author did not separately audit the statements by hand. No human wrote Lean code.
 
 fidelity:
   divergences: "None known; statements copied verbatim from formal-conjectures f7c94ead8e854bbbda427bf4d1238d3a6074a66a."
@@ -84,7 +84,7 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Jingze Liu (statement audit before submission)"
+    - "Jingze Liu (submitter; statements machine-checked against formal-conjectures, not separately audited by hand)"
   notes: "Mechanical: lake build, Comparator, and the formal-conjectures statement match."
 
 alignment:
