@@ -1,0 +1,35 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "checks": [
+    {
+      "file": "Kourovka118bLean/Basic.lean",
+      "drop_imports": [
+        "Kourovka118bLean.Defs"
+      ],
+      "add_imports": [
+        "FormalConjectures.Kourovka.«11_8b»"
+      ],
+      "replace": [
+        [
+          "namespace Kourovka.«11.8b»\n",
+          "namespace Kourovka.«11.8b».Check\n"
+        ],
+        [
+          "end Kourovka.«11.8b»\n",
+          "end Kourovka.«11.8b».Check\n"
+        ]
+      ],
+      "append": [
+        "example : type_of% @Kourovka.«11.8b».irr_equiv_blocks := @Kourovka.«11.8b».Check.irr_equiv_blocks",
+        "example : type_of% @Kourovka.«11.8b».sameDegrees_iff_algEquiv := @Kourovka.«11.8b».Check.sameDegrees_iff_algEquiv",
+        "#print axioms Kourovka.«11.8b».Check.irr_equiv_blocks",
+        "#print axioms Kourovka.«11.8b».Check.sameDegrees_iff_algEquiv"
+      ],
+      "axioms_of": [
+        "Kourovka.«11.8b».Check.irr_equiv_blocks",
+        "Kourovka.«11.8b».Check.sameDegrees_iff_algEquiv"
+      ]
+    }
+  ]
+}

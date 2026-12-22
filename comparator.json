@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kourovka.\u00ab11.8b\u00bb.irr_equiv_blocks",
+    "Kourovka.\u00ab11.8b\u00bb.sameDegrees_iff_algEquiv"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

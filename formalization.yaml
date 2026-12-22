@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Not intended for Palomar (a textbook result; see README). Kept in the template format.
+version: "v0.4"
+
+project:
+  name: "Blocks of the complex group algebra and irreducible characters"
+  description: >-
+    For a finite group G, any C-algebra isomorphism of C[G] with a product of nonzero full
+    matrix algebras M_d(i)(C) puts the blocks in bijection with the irreducible complex
+    characters of G, the block of size d(i) matching a character of degree d(i). As a
+    consequence two finite groups have the same multiset of irreducible character degrees iff
+    their complex group algebras are isomorphic. These are the textbook statements
+    irr_equiv_blocks and sameDegrees_iff_algEquiv in formal-conjectures (Kourovka 11.8(b)).
+  authors:
+    - "Jingze Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jingze Liu"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.RT", "math.GR"]
+  msc2020: ["20C15", "16S34"]
+
+sources:
+  - title: "Character Theory of Finite Groups, Chapters 1-2"
+    authors:
+      - "I. M. Isaacs"
+    type: "book"
+    location: "Academic Press, 1976; AMS Chelsea reprint, 2006"
+    relationship: "independently-proves"
+    note: "Standard textbook result (Wedderburn decomposition of C[G] and characters)."
+    author_endorsement: "n/a"
+  - title: "formal-conjectures: FormalConjectures/Kourovka/11_8b.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/Kourovka/11_8b.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      Source of Irr₁, SameDegrees and both statements, copied verbatim (Apache-2.0). The
+      upstream proof of sameDegrees_iff_algEquiv (from irr_equiv_blocks) is reused unchanged.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves irr_equiv_blocks and sameDegrees_iff_algEquiv. The research question of Kourovka
+    11.8(b) (is H soluble whenever G is?) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents (Claude Opus 5.5) wrote all Lean code in this repository.
+        A deterministic gate script accepted each proof file only if `lake env lean`
+        returned 0 against formal-conjectures commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a, the file contained no sorry,
+        admit, native_decide, axiom or meta-programming, `#print axioms` was a subset of
+        propext, Classical.choice and Quot.sound, and
+        `example : type_of% <formal-conjectures statement> := <our proof>` elaborated.
+        An orchestrating Claude Code session re-ran the gate independently.
+      cost:
+        wall_time: "under one day of agent sessions (2026-12-22)"
+        spend_usd: "subscription-based (Claude Max); not tracked per project"
+        hardware: "local machine (WSL2 on Windows, CPU only)"
+      prompting_notes: >-
+        An agent was given the formal-conjectures file and asked to replace the sorry of irr_equiv_blocks with a proof that passes the gate.
+  spend_usd: "subscription-based (Claude Max); not tracked per project"
+  notes: >-
+    Human role: Jingze Liu chose to submit, audited the statements against formal-conjectures and the verification output, and is responsible for the submission. No human wrote Lean code.
+
+fidelity:
+  divergences: "None known; statements copied verbatim from formal-conjectures f7c94ead8e854bbbda427bf4d1238d3a6074a66a."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jingze Liu (statement audit before submission)"
+  notes: "Mechanical: lake build, Comparator, and the formal-conjectures statement match."
+
+alignment:
+  namespace: "Kourovka.«11.8b»"
+  statements:
+    - source: "formal-conjectures irr_equiv_blocks"
+      lean: "Kourovka.«11.8b».irr_equiv_blocks"
+      module: "Solution"
+      status: "proved"
+      note: "Block indices correspond to irreducible characters, block size = degree."
+    - source: "formal-conjectures sameDegrees_iff_algEquiv"
+      lean: "Kourovka.«11.8b».sameDegrees_iff_algEquiv"
+      module: "Solution"
+      status: "proved"
+      note: "Same character degrees iff isomorphic complex group algebras."
+
+acknowledgements: "Mathlib (FDRep, Wedderburn-Artin); formal-conjectures (Apache-2.0)."
