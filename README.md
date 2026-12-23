@@ -18,8 +18,10 @@ of characters, and shows every simple representation occurs. This is a standard 
 (e.g. Isaacs, *Character Theory of Finite Groups*, Ch. 1-2); the research question of Kourovka
 11.8(b) is not addressed.
 
-This repository is linked from formal-conjectures with a plain GitHub permalink
-(`formal_proof using lean4 at "https://github.com/...#L..."`). It is not registered at Palomar:
+This repository is not linked from formal-conjectures. Adding a plain GitHub permalink
+(`formal_proof using lean4 at "https://github.com/...#L..."`) to `irr_equiv_blocks` is proposed in
+[google-deepmind/formal-conjectures#11368](https://github.com/google-deepmind/formal-conjectures/issues/11368)
+(open; no pull request has been merged). It is not registered at Palomar:
 formal-conjectures requires a Palomar entry only for `research solved` problems, and Palomar
 asks for research-level results.
 
